@@ -1,11 +1,20 @@
 <?php
-include "project-crud-main/config/koneksi.php";
+include "../project-crud-main/config/koneksi.php";
 $q_slider = mysqli_query($conn, "SELECt * FROM slider WHERE is_active=1 ORDER BY id DESC LIMIT 3");
 $sliders = mysqli_fetch_all($q_slider, MYSQLI_ASSOC);
 
 //settings/about me
 $q_setting = mysqli_query($conn, "SELECT * FROM settings ORDER BY id DESC LIMIT 1");
 $about = mysqli_fetch_assoc($q_setting);
+
+//resume
+$q_resume = mysqli_query($conn, "SELECT * FROM resume ORDER BY id DESC");
+$resume = mysqli_fetch_all($q_resume, MYSQLI_ASSOC);
+
+
+//skills
+$q_skills = mysqli_query($conn, "SELECT * FROM skills ORDER BY id DESC");
+$skills = mysqli_fetch_all($q_skills, MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,6 +40,8 @@ $about = mysqli_fetch_assoc($q_setting);
 		padding-bottom: 0 !important;
 	}
 </style>
+
+
 </head>
 
 <head>
@@ -181,47 +192,21 @@ $about = mysqli_fetch_assoc($q_setting);
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2014-2015</span>
-						<h2>Master Degree of Design</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
+				<?php
+				foreach ($resume as $key => $v) {
+				?>
+					<div class="col-md-6">
+						<div class="resume-wrap ftco-animate">
+							<span class="date"><span><?php echo $v['year_start']  . " - " . $v['year_end'] ?></span></li>
+								<h2><?php echo $v['title']; ?></h2>
+								<span class="position"><?= $v ['subtitle'] ?></span>
+								<p class="mt-4"><?= $v ['description'] ?></p>
+						</div>
 					</div>
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2014-2015</span>
-						<h2>Bachelor's Degree of C.A</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-					</div>
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2014-2015</span>
-						<h2>Diploma in Computer</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-					</div>
-				</div>
+				<?php
+				}
+				?>
 
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2014-2015</span>
-						<h2>Art &amp; Creative Director</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-					</div>
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2014-2015</span>
-						<h2>Wordpress Developer</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-					</div>
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2017-2018</span>
-						<h2>UI/UX Designer</h2>
-						<span class="position">Cambridge University</span>
-						<p class="mt-4">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p>
-					</div>
-				</div>
 			</div>
 			<div class="row justify-content-center mt-5">
 				<div class="col-md-6 text-center ftco-animate">
@@ -317,18 +302,28 @@ $about = mysqli_fetch_assoc($q_setting);
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-md-6 animate-box">
-					<div class="progress-wrap ftco-animate">
-						<h3>Photoshop</h3>
-						<div class="progress">
-							<div class="progress-bar color-1" role="progressbar" aria-valuenow="90"
-								aria-valuemin="0" aria-valuemax="100" style="width:90%">
-								<span>90%</span>
+				<?php
+				foreach ($skills as $key => $v) {
+				?>
+					<div class="col-md-6 animate-box">
+						<div class="progress-wrap ftco-animate">
+							<h3><?= $v['name'] ?></h3>
+							<div class="progress">
+								<div class="progress-bar color-<?= $key + 1 ?>" role="progressbar" aria-valuenow="<?= $v['progress'] ?>"
+									aria-valuemin="0" aria-valuemax="100" style="width:<?= $v['progress'] ?>%">
+									<span><?= $v['progress'] ?>%</span>
+								</div>
+
+
 							</div>
 						</div>
+
+
 					</div>
-				</div>
-				<div class="col-md-6 animate-box">
+				<?php
+				}
+				?>
+				<!-- <div class="col-md-6 animate-box">
 					<div class="progress-wrap ftco-animate">
 						<h3>jQuery</h3>
 						<div class="progress">
@@ -382,7 +377,7 @@ $about = mysqli_fetch_assoc($q_setting);
 							</div>
 						</div>
 					</div>
-				</div>
+				</div> -->
 			</div>
 		</div>
 	</section>
